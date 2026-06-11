@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Achievements</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('image1.jpg') no-repeat center center/cover;
+            position: relative;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            background: #008080;
+            padding: 15px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+        }
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        .achievement-item {
+            background: #f8f8f8;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            padding: 8px;
+            background-color: #008080;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #004d4d;
+        }
+        .footer {
+            background: #008080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        .floating-dialog {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            border: 2px solid #ccc;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="profile.html">Profile</a>
+        <a href="accheviments.html">My Achievements</a>
+        <a href="friends.html">Friends</a>
+        <button onclick="signOut()" style="background: none; border: none; color: white; cursor: pointer; font-size: 18px;">Sign Out</button>
+    </div>
+
+    <div class="container">
+        <h2>My Achievements</h2>
+        <div id="achievements-list">
+            <!-- Files will be displayed here -->
+        </div>
+        <button onclick="openFileDialog()">Add New File</button>
+    </div>
+
+    <div class="floating-dialog" id="fileDialog">
+        <h3>Add File</h3>
+        <input type="file" id="fileInput" /><br><br>
+        <input type="text" id="customFileName" placeholder="Enter file name" /><br><br>
+        <button onclick="addAchievement()">Upload</button>
+        <button onclick="closeFileDialog()">Close</button>
+    </div>
+
+    <div class="footer">
+        <p>
+            <a href="#support" style="color:white;">Support</a> | 
+            <a href="#contact" style="color:white;">Contact Us</a> | 
+            <a href="help.html" style="color:white;">Help</a>
+        </p>
+        <p>&copy; 2023 VFSTR. All rights reserved.</p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", loadAchievements);
+
+        function openFileDialog() {
+            document.getElementById('fileDialog').style.display = 'block';
+        }
+
+        function closeFileDialog() {
+            document.getElementById('fileDialog').style.display = 'none';
+        }
+
+        function signOut() {
+            alert("You have been signed out.");
+            window.location.href = "signin.html";
+        }
+
+        function addAchievement() {
+            let fileInput = document.getElementById("fileInput");
+            let customFileName = document.getElementById("customFileName").value.trim();
+
+            if (fileInput.files.length === 0) {
+                alert("Please choose a file.");
+                return;
+            }
+
+            let file = fileInput.files[0];
+            let reader = new FileReader();
+
+            reader.onload = function(event) {
+                let fileData = event.target.result;
+
+                let achievements = JSON.parse(localStorage.getItem("achievements")) || [];
+
+                let finalFileName = customFileName || file.name;
+
+                achievements.push({ name: finalFileName, content: fileData });
+
+                localStorage.setItem("achievements", JSON.stringify(achievements));
+
+                loadAchievements();
+                closeFileDialog();
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function loadAchievements() {
+            let achievementsList = document.getElementById("achievements-list");
+            achievementsList.innerHTML = "";
+
+            let achievements = JSON.parse(localStorage.getItem("achievements")) || [];
+
+            achievements.forEach((file, index) => {
+                let div = document.createElement("div");
+                div.classList.add("achievement-item");
+
+                let p = document.createElement("p");
+                p.textContent = file.name;
+
+                let viewBtn = document.createElement("button");
+                viewBtn.textContent = "View";
+                viewBtn.onclick = function() {
+                    window.open(file.content, "_blank"); // Opens the file in a new tab
+                };
+
+                let downloadBtn = document.createElement("button");
+                downloadBtn.textContent = "Download";
+                downloadBtn.onclick = function() {
+                    let a = document.createElement("a");
+                    a.href = file.content;
+                    a.download = file.name;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                };
+
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.onclick = function() {
+                    deleteAchievement(index);
+                };
+
+                div.appendChild(p);
+                div.appendChild(viewBtn);
+                div.appendChild(downloadBtn);
+                div.appendChild(deleteBtn);
+
+                achievementsList.appendChild(div);
+            });
+        }
+
+        function deleteAchievement(index) {
+            let achievements = JSON.parse(localStorage.getItem("achievements")) || [];
+            achievements.splice(index, 1);
+            localStorage.setItem("achievements", JSON.stringify(achievements));
+            loadAchievements();
+        }
+    </script>
+
+</body>
+</html>

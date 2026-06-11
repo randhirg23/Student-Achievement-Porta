@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - Student Achievement Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(to right, #eaeaea, #ffddde);
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .help-container {
+            border: 2px solid rgb(2, 2, 2);
+            padding: 20px;
+            background-color: white;
+            margin: 50px auto;
+            width: 70%;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        .help-content {
+            text-align: left;
+            padding: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .button-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .button {
+            padding: 10px 15px;
+            width: 45%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .back-btn {
+            background-color: #007bff;
+        }
+
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .go-back-btn {
+            background-color: #28a745;
+        }
+
+        .go-back-btn:hover {
+            background-color: #1e7e34;
+        }
+    </style>
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</head>
+<body>
+
+    <div class="help-container">
+        <h2><b>Help & Support</b></h2>
+        <div class="help-content">
+            <p>Welcome to the Student Achievement Portal! Below are the key features and guidance:</p>
+            <ul>
+                <li><b>Login:</b> Enter your student ID and password to access your dashboard.</li>
+                <li><b>View Achievements:</b> Navigate to the "Achievements" section to see your progress.</li>
+                <li><b>Update Profile:</b> Edit your personal details under the "Profile" tab.</li>
+                <li><b>Contact Support:</b> For any issues, reach out to <a href="mailto:msjanakiram2005@gmail.com">msjanakiram2005@gmail.com</a>.</li>
+            </ul>
+            <div class="button-container">
+                <a href="index.html" class="button back-btn">Back to Login</a>
+                <button class="button go-back-btn" onclick="goBack()">Go Back</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

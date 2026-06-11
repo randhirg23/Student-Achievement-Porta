@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, rgba(255, 102, 0, 0.8), rgba(255, 255, 255, 0.6));
+            position: relative;
+        }
+        .navbar {
+            display: flex;
+            justify-content: flex-end; /* Align items to the right */
+            background: #ff6600;
+            padding: 15px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+        }
+        .navbar a:hover {
+            background-color: #cc5200;
+            border-radius: 5px;
+        }
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff6600;
+        }
+        .input-field {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .label {
+            display: block;
+            text-align: left;
+            margin: 10px auto 5px;
+            width: 80%;
+        }
+        .footer {
+            background: #ff2508;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            bottom: 0;
+            width: 100%;
+        }
+        .floating-signout {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .floating-signout:hover {
+            background-color: #cc0000;
+        }
+        .search-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px auto;
+            width: 70%;
+            padding: 15px;
+            background: #f1f1f1;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .search-dropdown {
+            width: 20%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .search-input {
+            width: 60%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            margin: 0 10px;
+        }
+        .search-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .search-btn:hover {
+            background-color: #0056b3;
+        }
+        .result-container {
+            margin: 20px auto;
+            padding: 20px;
+            background: #f1f1f1;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 70%;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar (Removed Profile Button) -->
+<div class="navbar">
+    <a href="signin.html" class="signout-btn" onclick="signOut()">Sign Out</a>
+</div>
+
+<!-- Signout Button -->
+<button class="floating-signout" onclick="signOut()">Sign Out</button>
+
+<!-- Profile Section -->
+<div class="container">
+    <h2>My Profile</h2>
+    <img src="blank.png" id="profileImage" class="profile-photo" alt="Profile Photo">
+    <br>
+
+    <form id="profileForm">
+        <label class="label" for="name">Name:</label>
+        <input type="text" id="name" class="input-field" placeholder="Enter your name" readonly>
+        
+        <label class="label" for="email">Email:</label>
+        <input type="email" id="email" class="input-field" placeholder="Enter your email" readonly>
+        
+        <label class="label" for="phone">Phone:</label>
+        <input type="text" id="phone" class="input-field" placeholder="Enter your phone number" readonly>
+        
+        <label class="label" for="education">Education:</label>
+        <input type="text" id="education" class="input-field" placeholder="Enter your education details" readonly>
+    </form>
+</div>
+
+<!-- Search Section -->
+<div class="search-container">
+    <select id="searchType" class="search-dropdown">
+        <option value="id">ID</option>
+        <option value="username">Username</option>
+    </select>
+    <input type="text" id="searchInput" class="search-input" placeholder="Enter ID or Username...">
+    <button onclick="searchStudent()" class="search-btn">Search</button>
+</div>
+
+<!-- Search Results -->
+<div id="searchResults" class="result-container">
+    <h3>Search Results:</h3>
+    <p id="resultText">No results found</p>
+</div>
+
+<script>
+    // Load profile data from local storage
+    function loadProfile() {
+        let savedName = localStorage.getItem("profileName");
+        let savedEmail = localStorage.getItem("profileEmail");
+        let savedPhone = localStorage.getItem("profilePhone");
+        let savedEducation = localStorage.getItem("profileEducation");
+
+        if (savedName) document.getElementById("name").value = savedName;
+        if (savedEmail) document.getElementById("email").value = savedEmail;
+        if (savedPhone) document.getElementById("phone").value = savedPhone;
+        if (savedEducation) document.getElementById("education").value = savedEducation;
+    }
+
+    // Search functionality with ID or Username
+    function searchStudent() {
+        let searchType = document.getElementById("searchType").value;
+        let searchText = document.getElementById("searchInput").value.trim().toLowerCase();
+        let resultContainer = document.getElementById("searchResults");
+        let resultText = document.getElementById("resultText");
+
+        if (searchType === "id" && searchText === "12345") {
+            resultText.innerText = "ID: 12345, Name: Jannu, Department: CSE, Year: 2025";
+        } else if (searchType === "username" && searchText === "jannu") {
+            resultText.innerText = "Username: Jannu, Department: CSE, Year: 2025";
+        } else {
+            resultText.innerText = "No results found";
+        }
+
+        resultContainer.style.display = "block";
+    }
+
+    // Add Enter Key functionality
+    document.getElementById("searchInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            searchStudent();
+        }
+    });
+
+    function signOut() {
+        alert("You have been signed out.");
+        window.location.href = "signin.html";
+    }
+
+    window.onload = loadProfile;
+</script>
+
+<!-- Footer -->
+<div class="footer">
+    <p>
+        <a href="#support">Support</a> | 
+        <a href="#contact">Contact Us</a> | 
+        <a href="help.html">Help</a>
+    </p>
+    <p>&copy; 2025 VFSTR. All rights reserved.</p>
+</div>
+
+</body>
+</html>

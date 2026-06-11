@@ -1,0 +1,11 @@
+# Archives
+*.zip
+*.tar.gz
+
+# Local logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini

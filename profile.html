@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, rgba(255, 102, 0, 0.8), rgba(255, 255, 255, 0.6)); /* Gradient background */
+            position: relative;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            background: #ff6600;
+            padding: 15px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+        }
+        .navbar a:hover {
+            background-color: #cc5200;
+            border-radius: 5px;
+        }
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff6600;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .upload-btn {
+            background-color: #ff6600;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            gap: 90x;
+            border-radius: 5px;
+            margin-bottom: 10px; /* Space below the upload button */
+        }
+        .upload-btn:hover {
+            background-color: #cc5200;
+            
+        }
+        .input-field {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .label {
+            display: block;
+            text-align: left;
+            margin: 10px auto 5px;
+            width: 80%;
+        }
+        .save-btn, .signout-btn, .home-btn, .remove-btn {
+            background-color: #008000;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        .save-btn:hover {
+            background-color: #006400;
+        }
+        .signout-btn {
+            background-color: #ff0000;
+        }
+        .signout-btn:hover {
+            background-color: #cc0000;
+        }
+        .home-btn {
+            background-color: #007bff;
+        }
+        .home-btn:hover {
+            background-color: #0056b3;
+        }
+        .remove-btn {
+            background-color: #ffcc00;
+            margin-top: 10px; /* Space above the remove button */
+        }
+        .remove-btn:hover {
+            background-color: #e6b800;
+        }
+        .footer {
+            background: #ff2508;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: end;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="profile.html">Profile</a>
+        <a href="accheviments.html">My Achievements</a>
+        <a href="friends.html">Friends</a>
+        <a href="signin.html" class="signout-btn" onclick="signOut()">Sign Out</a>
+    </div>
+
+    <div class="container">
+        <h2>My Profile</h2>
+        <img src="blank.png" id="profileImage" class="profile-photo" alt="Profile Photo">
+        <br>
+        
+        <label class="upload-btn">
+            Change Photo
+            <input type="file" id="fileInput" accept="image/*">
+        </label>.   
+        .<button type="button" class="remove-btn" onclick="removeProfilePhoto()">Remove Photo</button> <!-- New button to remove photo -->
+
+        <form id="profileForm">
+            <label class="label" for="name">Name:</label>
+            <input type="text" id="name" class="input-field" placeholder="Enter your name">
+            
+            <label class="label" for="email">Email:</label>
+            <input type="email" id="email" class="input-field" placeholder="Enter your email">
+            
+            <label class="label" for="phone">Phone:</label>
+            <input type="text" id="phone" class="input-field" placeholder="Enter your phone number">
+            
+            <label class="label" for="education">Education:</label>
+            <input type="text" id="education" class="input-field" placeholder="Enter your education details">
+            
+            <button type="button" class="save-btn" onclick="saveProfile()">Save Profile</button>
+            <button type="button" class="home-btn" onclick="goHome()">Go to Home</button>
+            <button type="button" class="signout-btn" onclick="signOut()">Sign Out</button>
+        </form>
+    </div>
+
+    <script>
+        function saveProfile() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let education = document.getElementById("education").value;
+
+            localStorage.setItem("profileName", name);
+            localStorage.setItem("profileEmail", email);
+            localStorage.setItem("profilePhone", phone);
+            localStorage.setItem("profileEducation", education);
+
+            alert("Profile Saved Successfully!");
+        }
+
+        function loadProfile() {
+            let savedName = localStorage.getItem("profileName");
+            let savedEmail = localStorage.getItem("profileEmail");
+            let savedPhone = localStorage.getItem("profilePhone");
+            let savedEducation = localStorage.getItem("profileEducation");
+
+            if (savedName) document.getElementById("name").value = savedName;
+            if (savedEmail) document.getElementById("email").value = savedEmail;
+            if (savedPhone) document.getElementById("phone").value = savedPhone;
+            if (savedEducation) document.getElementById("education").value = savedEducation;
+        }
+
+        document.getElementById("fileInput").addEventListener("change", function(event) {
+            let file = event.target.files[0];
+            if (file) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById("profileImage").src = e.target.result;
+                    localStorage.setItem("profilePhoto", e.target.result);
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function loadPhoto() {
+            let savedPhoto = localStorage.getItem("profilePhoto");
+            if (savedPhoto) document.getElementById("profileImage").src = savedPhoto;
+        }
+
+        function removeProfilePhoto() {
+            document.getElementById("profileImage").src = "blank.png"; // Reset to default image
+            localStorage.removeItem("profilePhoto"); // Remove from local storage
+        }
+
+        function signOut() {
+            alert("You have been signed out.");
+            window.location.href = "signin.html";
+        }
+
+        function goHome() {
+            window.location.href = "home.html";
+        }
+
+        window.onload = function() {
+            loadProfile();
+            loadPhoto();
+        }
+    </script>
+ <div class="footer">
+    <p>
+        <a href="#support" style="color:rgb(255, 255, 255);">Support</a> | 
+        <a href="#contact" style="color:rgb(255, 255, 255);">Contact Us</a> | 
+        <a href="help.html" style="color:rgb(255, 255, 255);">Help</a>
+    </p>
+    <p>&copy; 2023 VFSTR . All rights reserved.</p>
+</div>
+</body>
+</html>

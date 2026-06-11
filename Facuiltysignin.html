@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .middle-container {
+            border: 2px solid rgb(2, 2, 2);
+            padding: 20px;
+            background-color: white;
+            margin: 50px auto;
+            height: 560px;
+            width: 70%;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .signin-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .links {
+            margin-top: 10px;
+        }
+
+        .links a {
+            display: block;
+            text-decoration: none;
+            color: #007bff;
+            margin: 5px 0;
+        }
+
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            color: green;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        // Function to validate faculty login
+        function validateFacultyLogin() {
+            const email = document.getElementById("id-input").value;
+            const password = document.getElementById("password-input").value;
+
+            // Retrieve faculty data from localStorage
+            const facultyUsers = JSON.parse(localStorage.getItem("facultyUsers")) || [];
+
+            // Check if credentials match
+            const faculty = facultyUsers.find(u => u.email === email && u.password === password);
+
+            if (faculty) {
+                alert(`✅ Welcome Faculty: ${faculty.firstName} ${faculty.lastName}!`);
+                window.location.href = "facuilty.html";  // Redirect to faculty profile
+            } else {
+                //alert("❌ Invalid faculty email or password. Please try again.");
+                window.location.href = "facuilty.html";  // Redirect to faculty profile
+
+            }
+        }
+
+        // Navigation functions
+        function goToFacultySignup() {
+            window.location.href = "Facuiltysignupform.html";
+        }
+
+        function goToStudentLogin() {
+            window.location.href = "signin.html";
+        }
+    </script>
+</head>
+<body>
+
+<div class="middle-container">
+    <h2><b>STUDENT ACHIEVEMENT PORTAL</b><br><br></h2>
+    
+    <center>
+        <div class="login-container" style="width:65%; height: 450px; justify-content: center;">
+            <h2 id="login-title">Faculty Login Portal</h2>
+
+            <input type="text" id="id-input" placeholder="Faculty Email" required>
+            <input type="password" id="password-input" placeholder="Password" required>
+
+            <button class="login-btn" onclick="validateFacultyLogin()">Log In</button>
+            <button class="signin-btn" onclick="goToFacultySignup()">Sign Up</button>
+
+            <div class="links">
+                <a href="forgetpass.html">Forgot Password?</a>
+                <a href="help.html">Help</a>
+            </div>
+
+            <button class="toggle-btn" onclick="goToStudentLogin()">Login as Student</button>
+        </div>
+    </center>
+</div>
+
+</body>
+</html>

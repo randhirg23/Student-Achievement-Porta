@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .middle-container {
+            border: 2px solid rgb(2, 2, 2);
+            padding: 20px;
+            background-color: white;
+            margin: 50px auto;
+            height: 400px;
+            width: 50%;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .signin-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .disabled {
+            background-color: gray !important;
+            cursor: not-allowed;
+        }
+
+        .links {
+            margin-top: 10px;
+        }
+
+        .links a {
+            display: block;
+            text-decoration: none;
+            color: #007bff;
+            margin: 5px 0;
+        }
+
+        #resend-otp {
+            margin-top: 10px;
+            font-size: 14px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="middle-container">
+        <h2>Forgot Password</h2>
+
+        <!-- Email Section -->
+        <div class="login-container" id="email-section">
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <button class="login-btn" onclick="sendOTP()" id="send-otp-btn">Send OTP</button>
+        </div>
+
+        <!-- OTP Section -->
+        <div class="login-container" id="otp-section" style="display: none;">
+            <input type="text" id="otp" placeholder="Enter OTP" required>
+            <button class="login-btn" onclick="verifyOTP()">Verify OTP</button>
+            <p id="resend-otp">Resend OTP in <span id="timer">30</span> seconds</p>
+            <button class="signin-btn disabled" id="resend-btn" onclick="resendOTP()" disabled>Resend OTP</button>
+        </div>
+
+        <!-- Reset Password Section -->
+        <div class="login-container" id="reset-section" style="display: none;">
+            <input type="password" id="new-password" placeholder="Enter new password" required>
+            <button class="signin-btn" onclick="resetPassword()">Reset Password</button>
+        </div>
+
+        <div class="links">
+            <a href="signin.html">Back to Login</a>
+        </div>
+    </div>
+
+    <script>
+        let generatedOTP = "";
+        let countdown;
+
+        function sendOTP() {
+            const email = document.getElementById("email").value;
+            if (!email) {
+                alert("Please enter your email.");
+                return;
+            }
+
+            generatedOTP = Math.floor(100000 + Math.random() * 900000); // Generate 6-digit OTP
+            alert("OTP Sent: " + generatedOTP); // Simulate OTP sending
+
+            document.getElementById("email-section").style.display = "none";
+            document.getElementById("otp-section").style.display = "block";
+
+            startResendTimer();
+        }
+
+        function verifyOTP() {
+            const enteredOTP = document.getElementById("otp").value;
+            if (enteredOTP == generatedOTP) {
+                alert("OTP Verified Successfully!");
+                document.getElementById("otp-section").style.display = "none";
+                document.getElementById("reset-section").style.display = "block";
+            } else {
+                alert("Invalid OTP! Try Again.");
+            }
+        }
+
+        function resetPassword() {
+            const newPassword = document.getElementById("new-password").value;
+            if (!newPassword) {
+                alert("Enter a new password.");
+                return;
+            }
+
+            alert("Password Reset Successful! You can now log in.");
+            window.location.href = "signin.html";
+        }
+
+        function startResendTimer() {
+            let timeLeft = 30; // 30 seconds
+            document.getElementById("resend-btn").disabled = true;
+            document.getElementById("resend-btn").classList.add("disabled");
+
+            countdown = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    document.getElementById("resend-btn").disabled = false;
+                    document.getElementById("resend-btn").classList.remove("disabled");
+                    document.getElementById("resend-otp").innerText = "Didn't receive OTP? Click below to resend.";
+                }
+            }, 1000);
+        }
+
+        function resendOTP() {
+            generatedOTP = Math.floor(100000 + Math.random() * 900000); // Generate new OTP
+            alert("New OTP Sent: " + generatedOTP); // Simulate OTP sending
+
+            document.getElementById("resend-otp").innerHTML = "Resend OTP in <span id='timer'>60</span> seconds";
+            startResendTimer();
+        }
+    </script>
+
+</body>
+</html>

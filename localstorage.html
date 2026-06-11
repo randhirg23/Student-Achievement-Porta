@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editable & Resizable Local Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background: #f9f9f9;
+        }
+
+        textarea {
+            width: 35%;
+            padding: 12px;
+            font-size: 16px;
+            margin: 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: both;
+            /* ✅ Make fields resizable */
+            min-height: 40px;
+            min-width: 150px;
+        }
+
+        button {
+            padding: 12px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .delete-btn {
+            background: #f44336;
+        }
+
+        .delete-btn:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Resizable Local Storage Data</h2>
+    <div id="output"></div>
+
+    <script>
+        // Function to display all local storage data with editable inputs
+        function displayLocalStorage() {
+            const output = document.getElementById('output');
+            output.innerHTML = '';  // Clear previous content
+
+            if (localStorage.length === 0) {
+                output.innerHTML = '<p>No data in local storage.</p>';
+                return;
+            }
+
+            // Loop through all local storage items
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const value = localStorage.getItem(key);
+
+                // Create container for each key-value pair
+                const div = document.createElement('div');
+                div.classList.add('item');
+
+                const keyField = document.createElement('textarea');
+                keyField.value = key;
+                keyField.disabled = true;  // Key is not editable
+                keyField.style.background = "#e0e0e0";
+
+                const valueField = document.createElement('textarea');
+                valueField.value = value;
+
+                const saveButton = document.createElement('button');
+                saveButton.textContent = 'Save';
+                saveButton.onclick = () => {
+                    localStorage.setItem(key, valueField.value);
+                    alert(`Updated: ${key} → ${valueField.value}`);
+                    displayLocalStorage();  // Refresh the display
+                };
+
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Delete';
+                deleteButton.classList.add('delete-btn');
+                deleteButton.onclick = () => {
+                    localStorage.removeItem(key);
+                    displayLocalStorage();  // Refresh the display
+                };
+
+                // Append all elements
+                div.appendChild(keyField);
+                div.appendChild(valueField);
+                div.appendChild(saveButton);
+                div.appendChild(deleteButton);
+                output.appendChild(div);
+            }
+        }
+
+        // Initial display
+        displayLocalStorage();
+    </script>
+</body>
+
+</html>
